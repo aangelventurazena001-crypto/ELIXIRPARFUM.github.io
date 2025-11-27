@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élixir Parfum - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Partículas */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(239,191,4,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 3rem;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(239, 191, 4, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 0.8rem 3rem;
+            background: rgba(0, 0, 0, 0.95);
+            box-shadow: 0 10px 40px rgba(239, 191, 4, 0.1);
+        }
+
+        .header-left h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #EFBF04 0%, #ffd966 50%, #EFBF04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: shimmer 3s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .header-left p {
+            font-size: 0.75rem;
+            color: rgba(239, 191, 4, 0.7);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 0.2rem;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 50px;
+            color: #EFBF04;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(239, 191, 4, 0.2);
+            border-color: #EFBF04;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(239, 191, 4, 0.3);
+        }
+
+        .login-btn {
+            padding: 0.7rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 50px;
+            color: #EFBF04;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: rgba(239, 191, 4, 0.2);
+            border-color: #EFBF04;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(239, 191, 4, 0.3);
+        }
+
+        /* Hero Video */
+        .hero-video {
+            margin-top: 80px;
+            height: 70vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .hero-overlay h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #EFBF04 0%, #fff 50%, #EFBF04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-overlay p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sección productos */
+        .productos {
+            padding: 5rem 3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #EFBF04;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(239, 191, 4, 0.2);
+            border-radius: 25px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: fadeInUp 0.8s ease backwards;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(239,191,4,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #EFBF04;
+            box-shadow: 0 20px 60px rgba(239, 191, 4, 0.3);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 320px;
+            position: relative;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.6s ease;
+            filter: drop-shadow(0 10px 30px rgba(239, 191, 4, 0.2));
+        }
+
+        .card:hover .img-container img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            color: #EFBF04;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover h3 {
+            transform: scale(1.05);
+            text-shadow: 0 0 20px rgba(239, 191, 4, 0.5);
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(20,20,20,0.95) 0%, rgba(10,10,10,0.95) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 25px;
+            padding: 3rem;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1rem;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #EFBF04;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover {
+            transform: rotate(90deg);
+            color: #fff;
+        }
+
+        .modal-content h2 {
+            font-family: 'Cinzel', serif;
+            color: #EFBF04;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .modal-content label {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(239, 191, 4, 0.3);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: #EFBF04;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(239, 191, 4, 0.2);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #EFBF04 0%, #d4a004 100%);
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(239, 191, 4, 0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero-overlay h2 {
+                font-size: 2.5rem;
+            }
+
+            .productos {
+                padding: 3rem 1rem;
+            }
+
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-left" onclick="window.location.href='tienda.html'">
+            <h1>Élixir Parfum</h1>
+            <p>Aromas y Elegancia</p>
+        </div>
+        
+        <div class="header-right">
+            <nav class="nav-links">
+                <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="hombre.html"><i class="fa-solid fa-mars"></i> Hombres</a>
+                <a href="mujeres.html"><i class="fa-solid fa-venus"></i> Mujeres</a>
+                <a href="unisex.html"><i class="fa-solid fa-star"></i> Unisex</a>
+            </nav>
+            <button class="login-btn" id="openLogin">
+                <i class="fa-solid fa-user"></i> Login
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero-video">
+        <video autoplay muted loop playsinline>
+            <source src="videos/motion2Fast_Video_esenciara_perfume_P_0 (1).mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <h2>Bienvenidos a Élixir Parfum</h2>
+            <p>Tu destino definitivo para descubrir fragancias exquisitas</p>
+        </div>
+    </section>
+
+    <!-- Productos Destacados -->
+    <section class="productos">
+        <div class="section-title">
+            <h2>Colección Destacada</h2>
+            <p>Los perfumes más exclusivos y populares</p>
+        </div>
+
+        <div class="productos-grid">
+            <div class="card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=400" alt="Dior Sauvage">
+                </div>
+                <h3>Dior Sauvage</h3>
+                <p>Audaz y moderno, para hombres seguros de sí mismos.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400" alt="La Vie Est Belle">
+                </div>
+                <h3>La Vie Est Belle</h3>
+                <p>Dulce y femenina, transmite alegría y armonía.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400" alt="Bleu de Chanel">
+                </div>
+                <h3>Bleu de Chanel</h3>
+                <p>Elegante y sofisticado, transmite confianza.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?w=400" alt="Coco">
+                </div>
+                <h3>Coco Mademoiselle</h3>
+                <p>Sensual y sofisticado, un clásico moderno.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1587017539504-67cfbddac569?w=400" alt="Acqua Di Gio">
+                </div>
+                <h3>Acqua di Gio Profondo</h3>
+                <p>Refrescante y profundo, aroma sofisticado.</p>
+            </div>
+
+            <div class="card">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400" alt="Bad Boy">
+                </div>
+                <h3>Bad Boy</h3>
+                <p>Fuerte y seductor, para hombres atrevidos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Login -->
+    <div class="modal" id="modalLogin">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fa-solid fa-user"></i> Iniciar Sesión</h2>
+            <form>
+                <label><i class="fa-solid fa-envelope"></i> Correo:</label>
+                <input type="email" placeholder="Brillithe@gmail.com" required>
+
+                <label><i class="fa-solid fa-key"></i> Contraseña:</label>
+                <input type="password" placeholder="••••••••" required>
+
+                <button type="submit" class="btn-login">
+                    <i class="fa-solid fa-door-open"></i> Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Partículas
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 100 + 50 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Header scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Modal
+        const modal = document.getElementById('modalLogin');
+        const openBtn = document.getElementById('openLogin');
+        const closeBtn = document.querySelector('.close');
+
+        openBtn.onclick = () => modal.style.display = 'flex';
+        closeBtn.onclick = () => modal.style.display = 'none';
+        window.onclick = (e) => {
+            if (e.target === modal) modal.style.display = 'none';
+        };
+    </script>
+
+</body>
+</html>
+
+<!-- 
+INSTRUCCIONES PARA CREAR LAS OTRAS PÁGINAS:
+
+Copia este mismo código y créalo como archivos separados:
+- tienda.html (este archivo)
+- hombre.html (cambia el título y los productos)
+- mujeres.html (cambia el título y los productos)
+- unisex.html (cambia el título y los productos)
+
+Para cada página solo necesitas cambiar:
+1. El título en <title>
+2. El contenido de .section-title
+3. Los productos en .productos-grid
+
+Todo lo demás (header, estilos, modal) queda igual.
+-->
